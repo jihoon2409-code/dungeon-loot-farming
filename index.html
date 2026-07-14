@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>test1 - 던전 루트파밍</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <div id="topHud">
+    <div id="floorLabel">지하 1층</div>
+    <div id="hpBarOuter"><div id="hpBarInner"></div><span id="hpText">60 / 60</span></div>
+    <button id="restartBtn">다시 시작</button>
+  </div>
+
+  <div id="mainArea">
+    <div id="gameWrap">
+      <canvas id="gameCanvas" width="800" height="576"></canvas>
+      <div id="gameOverOverlay" class="hidden">
+        <div id="gameOverBox">
+          <h2>사망하였습니다</h2>
+          <p id="gameOverStats"></p>
+          <button id="gameOverRestartBtn">새로 시작</button>
+        </div>
+      </div>
+      <div id="hint">이동: WASD / 방향키&nbsp;&nbsp;|&nbsp;&nbsp;공격: 스페이스 또는 클릭</div>
+
+      <div id="chestOverlay" class="hidden">
+        <div id="chestBox">
+          <h2>보물상자 발견!</h2>
+          <div id="rouletteViewport">
+            <div id="rouletteTrack"></div>
+          </div>
+          <div id="chestResult" class="hidden">
+            <p id="chestResultText"></p>
+            <button id="chestClaimBtn">획득하기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="sidebar">
+      <h3>장비</h3>
+      <div id="equipmentSlots">
+        <div class="equip-slot" data-slot="weapon"><span class="slot-label">무기</span><div class="slot-item empty">비어있음</div></div>
+        <div class="equip-slot" data-slot="armor"><span class="slot-label">갑옷</span><div class="slot-item empty">비어있음</div></div>
+        <div class="equip-slot" data-slot="accessory"><span class="slot-label">장신구</span><div class="slot-item empty">비어있음</div></div>
+      </div>
+      <h3>인벤토리</h3>
+      <div id="inventoryGrid"></div>
+      <h3>기록</h3>
+      <div id="messageLog"></div>
+    </div>
+  </div>
+</div>
+
+<script src="js/constants.js"></script>
+<script src="js/dungeon.js"></script>
+<script src="js/items.js"></script>
+<script src="js/entities.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
